@@ -53,7 +53,6 @@ button:disabled { opacity:.48; cursor:default; }
 .hint:empty { display:none; }
 .studio { min-width:0; }
 .toolbar { min-height:43px; padding:7px 14px; border-bottom:1px solid var(--line); display:flex; gap:12px; align-items:center; justify-content:space-between; }
-.key-hint { color:var(--muted); font-size:.82rem; margin-left:auto; }
 .bg-label { color:#aaa; display:flex; gap:4px; align-items:center; font-size:.85rem; }
 .bg-label input { accent-color:var(--blue); }
 .work-area { margin-inline:auto; padding:16px 18px 23px; max-width:720px; }
@@ -180,7 +179,6 @@ canvas:active { cursor:grabbing; }
     <div class="toolbar">
       <span id="board-title">Canvas</span>
       <label class="bg-label"><input type="checkbox" id="film-guides" checked> Film Guides</label>
-      <span class="key-hint">1 Shrink · 2 Rotate · 3 Duplicate</span>
       <label class="bg-label"><input type="checkbox" id="transparent"> Transparent Background</label>
     </div>
     <div class="work-area">
@@ -194,7 +192,7 @@ canvas:active { cursor:grabbing; }
     </div>
   </main>
   <aside class="inspector" aria-labelledby="layers-title">
-    <div class="sidebar-heading"><h2 id="layers-title">Layers</h2><button type="button" id="add-text">Add Caption</button></div>
+    <div class="sidebar-heading"><h2 id="layers-title">Layers</h2></div>
     <ol id="layers" aria-label="Layer Order"></ol>
     <div id="properties" hidden>
       <label id="text-label" for="layer-text" hidden>Caption</label>
@@ -1427,7 +1425,6 @@ const assetEditor=(()=>{
   });
   el("transparent").addEventListener("change",event=>{transparent=event.target.checked;repaint();});
   el("new").addEventListener("click",resetBoard);
-  el("add-text").addEventListener("click",()=>addLayer("text",{name:"Caption"}));
   el("layer-text").addEventListener("input",event=>{
     const layer=selected();
     if(!layer)return;
