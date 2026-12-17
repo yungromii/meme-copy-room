@@ -838,9 +838,30 @@ const assetEditor=(()=>{
     }
   },{rootMargin:"180px"});
 
+  const hiddenAssetIds=new Set([
+    "wojak-head",
+    "sahur-bat",
+    "source-part-f1fc5950-a2fe-4339-9896-b26bd3d0734e-3",
+    "source-part-f1fc5950-a2fe-4339-9896-b26bd3d0734e-4",
+    "source-part-72a180fd-0a2c-4f2d-80c5-1cc9c2311ff7-0",
+    "source-part-72a180fd-0a2c-4f2d-80c5-1cc9c2311ff7-1",
+    "source-part-7b60db3c-6e2a-4b99-a2d2-b348c2fa6037-0",
+    "source-part-7b60db3c-6e2a-4b99-a2d2-b348c2fa6037-1",
+    "source-part-9909272f-0bc6-4698-98f7-196c9c1c096a-0",
+    "source-part-ab23e013-86ab-4602-ba46-be34403f3f45-2",
+    "source-part-ab23e013-86ab-4602-ba46-be34403f3f45-3",
+    "source-part-6081b1cd-3638-4679-831d-674df479ff40-2",
+    "source-part-617bb62e-2b01-4641-b91c-9187c14b7432-2",
+    "source-part-617bb62e-2b01-4641-b91c-9187c14b7432-3",
+    "source-part-ac40fa27-7ea1-4ca8-81b5-2474f77f326d-2",
+    "source-part-72a180fd-0a2c-4f2d-80c5-1cc9c2311ff7-2",
+    "source-part-item-31-2",
+    "source-part-item-46-2"
+  ]);
+
   function filteredItems(){
     const search=el("search").value.trim().toLocaleLowerCase();
-    const items=view==="assets"?[...ownAssets,...library.definitions].filter(asset=>!group||asset.group===group):
+    const items=view==="assets"?[...ownAssets,...library.definitions.filter(asset=>!hiddenAssetIds.has(asset.id))].filter(asset=>!group||asset.group===group):
       view==="templates"?library.templates:view==="originals"?catalog:gallery;
     return items.filter(item=>((item.name||"")+" "+(item.english||"")).toLocaleLowerCase().includes(search));
   }
@@ -1537,19 +1558,7 @@ const assetEditor=(()=>{
     finally{saving=false;el("save").disabled=false;}
   });
 
-  async function initial(){
-    const a=library.assets.get("pepe-head"),b=library.assets.get("wojak-face");
-    const head=newLayer("asset",a),face=newLayer("asset",b);
-    const version=boardGeneration;
-    try{
-      await Promise.all([loadLayer(head),loadLayer(face)]);
-      if(version===boardGeneration&&!layers.length){
-        placement(head,a);layers=[head];placement(face,b);layers.push(face);
-        updateLayers();repaint();
-      }
-    }catch{/* The library is still available. */}
-  }
-  drawCatalog();updateLayers();repaint();loadAssets();initial();
+  drawCatalog();updateLayers();repaint();loadAssets();
 })();
 
 </script>
